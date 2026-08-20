@@ -1,0 +1,68 @@
+<body>
+    <div class="manage-film-page">
+        <div class="new-film-wrapper">
+            <div class="film-name">
+                <label>Name</label>
+                <input [(ngModel)]="newFilm.name" placeholder="Film name"/>
+            </div>
+            <div class="film-type">
+            <label>Type</label>
+                <select [(ngModel)]="newFilm.type" type="text">
+                    @for (type of filmTypeKeys; track $index) {
+                        <option [value]="type">{{ type }}</option>
+                    }
+                </select>
+            </div>
+            <button (click)="add()">Add film</button>
+        </div>
+        <div>
+            @if(errorMessage()) {
+                <p style="color: red;">{{errorMessage()}}</p>
+            }
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Rented</th>
+                        <th>Days</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (film of sortedFilms(); track film.id) {
+                    <tr>
+                        <td>{{ film.id }}</td>
+                        <td>{{ film.name }}</td>
+                        @if(editingFilmId() === film.id) {
+                            <td>
+                                <select [(ngModel)]="film.type">
+                                    @for (type of filmTypeKeys; track $index) {
+                                        <option [value]="type">{{ type }}</option>
+                                    }
+                                </select>
+                            </td>
+                        } @else {
+                            <td>{{ film.type }}</td>
+                        }
+                        <td>{{ film.rented }}</td>
+                        <td>{{ film.days }}</td>
+                        <td>
+                            <div class="action-button">
+                                <button (click)="delete(film.id!)">Delete</button>
+                                @if (editingFilmId() === film.id) {
+                                    <button (click)="saveType(film.id, film.type)">Save</button>
+                                } @else {
+                                    <button (click)="editType(film.id!)">Edit type</button>
+                                }
+                            </div>
+                        </td>
+                        
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>

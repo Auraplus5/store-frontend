@@ -1,0 +1,18 @@
+.new-film-wrapper {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    display: flex;
+}
+
+.manage-film-page {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.film-name {
+    padding-right: 10px;
+}
+
+.film-type {
+    padding-left: 10px;
+}

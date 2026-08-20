@@ -1,0 +1,122 @@
+.rent-page {
+    padding: 30px 40px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    margin-bottom: 30px;
+}
+
+/* Movies */
+
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.film-card {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 150px;
+}
+
+.film-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.film-type {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.film-card button {
+    background-color: rgb(111, 101, 253);
+    color: white;
+}
+
+.film-card button:hover {
+    background-color: rgb(85, 74, 220);
+}
+
+/* Cart */
+
+.cart {
+    margin-top: 40px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    max-width: 600px;
+}
+
+.cart h2 {
+    margin-top: 0;
+}
+
+.cart-films {
+    margin-bottom: 25px;
+}
+
+.cart-film {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-film span:last-child {
+    color: #777;
+}
+
+.rent-days {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.rent-days input {
+    width: 70px;
+    padding: 7px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.order-button {
+    background-color: rgb(1, 218, 66);
+    color: white;
+}
+
+.order-button:hover {
+    background-color: rgb(0, 180, 55);
+}
+
+.empty-button {
+    background-color: #ddd;
+}
+
+.empty-button:hover {
+    background-color: #bbb;
+}

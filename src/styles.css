@@ -1,1 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+    margin: 0;
+}
+
+table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td, th {
+    border: 1px solid rgb(187, 185, 185);
+    padding: 8px;
+}
+
+tr:nth-child(even){background-color: rgb(231, 231, 231);}
+
+tr:hover{background-color: rgb(188, 188, 189);}
+
+th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: rgb(1, 218, 66);
+}
+
+.new-film-wrapper {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    display: flex;
+}
+
+label {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+    margin-left: 10px;
+    padding: 5px;
+}
+
+.manage-film-page {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.film-name {
+    padding-right: 10px;
+}
+
+.film-type {
+    padding-left: 10px;
+}
+
+select {
+    margin-left: 10px;
+    padding: 5px;
+    margin-right: 10px;
+}
+
+button {
+    border: 2px solid rgb(111, 101, 253);
+    background-color: white;
+    border-radius: 5px;
+    padding: 5px 32px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition-duration: 0.4s;
+    margin-left: 10px;
+}
+
+button:hover {
+    background-color: rgb(111, 101, 253);
+}
+
+th:last-child,
+td:last-child {
+    width: 10%;
+    white-space: nowrap;
+}

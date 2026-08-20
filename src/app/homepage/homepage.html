@@ -1,0 +1,51 @@
+<div class="rent-page">
+    <h1>Available Movies</h1>
+
+    <div class="film-grid">
+        @for (film of films(); track film.id) {
+            <div class="film-card">
+                <h3>{{ film.name }}</h3>
+                <p class="film-type">{{ film.type }}</p>
+
+                <button (click)="addToCart(film)">
+                    Add to cart
+                </button>
+            </div>
+        }
+    </div>
+
+    @if (filmsInCart().length > 0) {
+        <div class="cart">
+            <h2>Your Cart</h2>
+
+            <div class="cart-films">
+                @for (film of filmsInCart(); track film.id) {
+                    <div class="cart-film">
+                        <span>{{ film.name }}</span>
+                        <span>{{ film.type }}</span>
+                    </div>
+                }
+            </div>
+
+            <div class="rent-days">
+                <label for="days">Rental days</label>
+                <input
+                    id="days"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="setDays"
+                />
+            </div>
+
+            <div class="cart-actions">
+                <button class="order-button" (click)="checkOut(setDays!)">
+                    Order
+                </button>
+
+                <button class="empty-button" (click)="emptyCart()">
+                    Empty cart
+                </button>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,98 @@
+<div class="manage-rentals">
+
+    <!-- Return rental -->
+    <section class="return-card">
+        <div class="return-header">
+            <h2>Return a Rental</h2>
+            <p>Select a rental to process its return.</p>
+        </div>
+
+        <div class="return-controls">
+            <select [(ngModel)]="selectedRentalId">
+                @for (id of uniqueRentalIds(); track id) {
+                    <option [value]="id">{{ id }}</option>
+                }
+            </select>
+
+            <button class="return-button" (click)="returnRental()">
+                Return Rental
+            </button>
+        </div>
+
+        @if (hasReturned) {
+            @if (returnResponse().length > 0) {
+
+                <div class="late-fees">
+                    <h3>Late Fees</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Film</th>
+                                <th>Type</th>
+                                <th>Late Fee</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @for (result of returnResponse(); track result.name) {
+                                <tr>
+                                    <td>{{ result.name }}</td>
+                                    <td>{{ result.filmType }}</td>
+                                    <td>{{ result.lateFee }}</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            } @else if (returnResponse().length === 0 && selectedRentalId) {
+
+                <div class="success-message">
+                    ✓ No late fees — returned on time!
+                </div>
+
+            }
+        }
+    </section>
+
+
+    <!-- Current rentals -->
+    <section class="rentals-section">
+        <div class="section-header">
+            <h2>Current Rentals</h2>
+            <p>Films that are currently rented.</p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Days</th>
+                        <th>Rental ID</th>
+                        <th>Rental Created</th>
+                        <th>Initial Fee</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (film of films(); track film.id) {
+                        @if (film.rented) {
+                            <tr>
+                                <td class="film-name">{{ film.name }}</td>
+                                <td>{{ film.type }}</td>
+                                <td>{{ film.days }}</td>
+                                <td>{{ film.rental?.id }}</td>
+                                <td>{{ film.rental?.created.substring(0, 10) }}</td>
+                                <td>{{ film.rental?.initialFee }}</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
